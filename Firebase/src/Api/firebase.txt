@@ -1,0 +1,2 @@
+debes agregar el firebase original 
+vas ala consola de google y descargas nueva clave 
