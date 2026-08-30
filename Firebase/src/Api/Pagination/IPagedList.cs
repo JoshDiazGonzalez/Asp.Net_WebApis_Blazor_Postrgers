@@ -1,4 +1,4 @@
-namespace Api.Pagination;
+namespace Firebase.Api.Pagination;
 
 public interface IPagedList
 {
@@ -17,4 +17,5 @@ public interface IPagedList
                 string orderBy,
                 bool ascending
         );
+
 }

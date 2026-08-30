@@ -1,7 +1,6 @@
 @page "/productos"
-@inject HttpClient http
+@inject HttpClient Http
 @inject NavigationManager NavigationManager
-
 
 <style>
     .btn-custom{
@@ -16,7 +15,11 @@
 </style>
 
 
-<h3>Productos</h3>
+
+<h3>Productos de Postgres onCloud</h3>
+
+
+
 
 <div class="row">
     <div class="col">
@@ -35,36 +38,40 @@
 </div>
 
 
-@if(productos!.Count <= 0){
-  <p><em>@messageLoading</em></p>
-}else{
-   <table class="table">
-      <thead>
-        <tr>
-          <th>Id</th>
-          <th>Nombre</th>
-          <th>Descripcion</th>
-          <th>Precio</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        @foreach(var producto in productos)
-        {
-          <tr>
-            <td>@producto.Id</td>
-            <td>@producto.Nombre</td>
-            <td>@producto.Descripcion</td>
-            <td>@producto.Precio</td>
-            <td>
-              <button @onclick="() => EditarProducto(producto.Id)" class="btn btn-primary">Editar</button>
-            </td>
-          </tr>
-        }
-      </tbody>
-   </table>
 
-   <div class="pagination">
+@if(productos!.Count <=0)
+{
+    <p><em>@messageLoading</em></p>
+}
+else{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Descripcion</th>
+                <th>Precio</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var product in productos)
+            {
+                <tr>
+                    <td>@product.Id</td>
+                    <td>@product.Nombre</td>
+                    <td>@product.Descripcion</td>
+                    <td>@product.Precio</td>
+                    <td>
+                        <button @onclick="() => EditarProducto(product.Id)" class="btn btn-primary">Editar</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+
+    <div class="pagination">
         <button class="btn btn-custom" @onclick="@(async () => NavigateToPage("anterior"))">
             Anterior
         </button>
@@ -88,11 +95,17 @@
             Siguiente
         </button>
 
-   </div>
+    </div>
+
+
 }
 
-@code{
-    List<Models.Producto>? productos = new List<Models.Producto>();
+
+
+
+@code {
+
+    List<Blazor.Models.Producto>? productos = new List<Blazor.Models.Producto>();
     private string searchProducto = string.Empty;
     private int totalRecords;
     private int totalPages;
@@ -104,14 +117,13 @@
     private int endPage;
     private string messageLoading = "Cargando productos ...";
 
-
-        public async Task RefreshRecord(int currentPage)
+    public async Task RefreshRecord(int currentPage)
     {
         curPage = currentPage;
         searchProducto = searchProducto.Trim();
 
         Blazor.Models.Pagination pagination = (
-        await http.GetFromJsonAsync<Blazor.Models.Pagination>($@"
+        await Http.GetFromJsonAsync<Blazor.Models.Pagination>($@"
                 /api/producto/pagination?pageNumber={curPage}&search={searchProducto}")
                 )!;
 
@@ -124,7 +136,7 @@
         this.StateHasChanged();
     }
 
-        public void NavigateToPage(string direccion)
+    public void NavigateToPage(string direccion)
     {
         if(direccion == "siguiente")
         {
@@ -151,9 +163,10 @@
 
         RefreshRecord(curPage).GetAwaiter();
 
+
     }
 
-        public async Task SearchProductos()
+    public async Task SearchProductos()
     {
         pagerSize = 10;
         curPage = 1;
@@ -161,7 +174,7 @@
         searchProducto = searchProducto.Trim();
 
         Blazor.Models.Pagination pagination =   (await 
-        http.GetFromJsonAsync<Blazor.Models.Pagination>($@"
+        Http.GetFromJsonAsync<Blazor.Models.Pagination>($@"
                 /api/producto/pagination?pageNumber={curPage}&search={searchProducto}"))!;
 
 
@@ -187,7 +200,7 @@
         this.StateHasChanged();
     }
 
-        public void SetPagerSize(string direccion)
+    public void SetPagerSize(string direccion)
     {
         if(direccion == "forward" && endPage < totalPages)
         {
@@ -208,13 +221,13 @@
         this.StateHasChanged();
     }
 
-        protected override async Task OnInitializedAsync()
+    protected override async Task OnInitializedAsync()
     {
         curPage = 1;
         pagerSize = 10;
         
         Blazor.Models.Pagination pagination = (await 
-     http.GetFromJsonAsync<Blazor.Models.Pagination>("/api/producto/pagination"))!;
+     Http.GetFromJsonAsync<Blazor.Models.Pagination>("/api/producto/pagination"))!;
 
         productos = pagination.Results;
         totalRecords = pagination.TotalNumberOfRecords;
@@ -231,4 +244,5 @@
     {
         NavigationManager.NavigateTo($"/producto/{id}");
     }
+
 }

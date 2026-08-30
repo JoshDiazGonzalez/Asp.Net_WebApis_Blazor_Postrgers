@@ -1,8 +1,9 @@
+using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
-using Api.Services.Permisos;
+using Firebase.Api.Services.Permisos;
 using Microsoft.AspNetCore.Authorization;
 
-namespace Api.Authentication;
+namespace Firebase.Api.Authentication;
 
 public class PermisoAuthorizationHandler : AuthorizationHandler<PermisoRequirement>
 {

@@ -1,9 +1,8 @@
+namespace Firebase.Api.Models.Domain;
 
-namespace Api.Models.Domain
+
+public class UsuarioRole
 {
-    public class UsuarioRole
-    {
-        public int RoleId {get; set;}
-        public int UsuarioId {get; set;}
-    }
+    public int RoleId {get;set;}
+    public int UsuarioId {get;set;}
 }

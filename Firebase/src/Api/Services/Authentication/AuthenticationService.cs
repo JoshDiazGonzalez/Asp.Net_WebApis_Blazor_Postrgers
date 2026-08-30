@@ -1,45 +1,52 @@
-using Api.Data;
-using Api.Dtos.Login;
-using Api.Dtos.UsuarioRegister;
-using Api.Models;
-using Api.Models.Domain;
-using Api.Pagination;
-using Api.Vms;
+
+using Firebase.Api.Models.Domain;
 using Firebase.Api.Pagination;
+using Firebase.Api.Vms;
 using FirebaseAdmin.Auth;
 using Microsoft.EntityFrameworkCore;
+using NetFirebase.Api.Data;
+using NetFirebase.Api.Dtos.Login;
+using NetFirebase.Api.Dtos.UsuarioRegister;
+using NetFirebase.Api.Models;
 
-namespace Api.Services.Authentication
+
+
+namespace NetFirebase.Api.Services.Authentication;
+
+public class AuthenticationService : IAuthenticationService
 {
-    public class AuthenticationService : IAuthenticationService
-    {
+    private readonly HttpClient _httpClient;
+    private readonly IPagedList _paginacion;
 
-    private readonly HttpClient httpClient;
-    private readonly DatabaseContext context;
-     private readonly IPagedList paginacion;
-
-    public AuthenticationService(HttpClient httpClient, DatabaseContext context, IPagedList paginacion)
+    private readonly DatabaseContext _context;
+    public AuthenticationService(
+                    HttpClient httpClient,
+                    DatabaseContext context,
+                    IPagedList paginacion
+                    )
     {
-      this.httpClient = httpClient;
-      this.context = context;
-      this.paginacion = paginacion;
+        _httpClient = httpClient;
+        _context = context;
+        _paginacion = paginacion;
     }
 
     public async Task<PagedResults<Usuario>> GetPaginationVersion1(PaginationParams request)
     {
-      var query = context.Usuarios.Include(x => x.Roles)!.ThenInclude(x => x.Permisos);
+        var query = _context.Usuarios.Include(x => x.Roles)!.ThenInclude(x => x.Permisos);
 
-        return await paginacion.CreatePagedGenericResults<Usuario>(query,
+        return await _paginacion.CreatePagedGenericResults<Usuario>(query,
              request.PageNumber,
              request.PageSize,
              request.OrderBy!,
              request.OrderAsc
          );
+
     }
 
     public async Task<PagedResults<UsuarioVm>> GetPaginationVersion2(PaginationParams request)
     {
-               var query = context.Database.SqlQuery<UsuarioVm>(@$"
+
+        var query = _context.Database.SqlQuery<UsuarioVm>(@$"
                     SELECT 
                     usr.""Id"",
                     usr.""Email"",
@@ -58,7 +65,7 @@ namespace Api.Services.Authentication
                     Group By usr.""Id""
                   ");
 
-                return await paginacion.CreatePagedGenericResults(
+                return await _paginacion.CreatePagedGenericResults(
                     query,
                     request.PageNumber,
                     request.PageSize,
@@ -69,7 +76,7 @@ namespace Api.Services.Authentication
 
     public async Task<Usuario?> GetUserByEmail(string email)
     {
-      return await context.Usuarios.Where(x => x.Email == email).FirstOrDefaultAsync();
+        return await _context.Usuarios.Where(x => x.Email == email).FirstOrDefaultAsync();
     }
 
     public async Task<string> LoginAsync(LoginRequestDto request)
@@ -78,43 +85,45 @@ namespace Api.Services.Authentication
         {
             request.Email,
             request.Password,
-            returnSecureToken = true
+            returnSecureToken = true,
         };
 
-        var response = await httpClient.PostAsJsonAsync("", credentials);
+        var response = await _httpClient.PostAsJsonAsync("", credentials);
 
-        if(!response.IsSuccessStatusCode)
+        if (!response.IsSuccessStatusCode)
         {
-            throw new Exception("Credenciales erroneas");        
+            throw new Exception("Credenciales erroneas");
         }
 
+
         var authFirebaseObject = await response.Content.ReadFromJsonAsync<AuthFirebase>();
+
+
 
         return authFirebaseObject!.IdToken!;
     }
 
     public async Task<string> RegisterAsync(UsuarioRegisterRequestDto request)
+    {
+        var userArgs = new UserRecordArgs
         {
-            var userArgs = new UserRecordArgs()
-            { 
-                DisplayName = request.FullNombre,
-                Email = request.Email,
-                Password = request.Password
-            };
+            DisplayName = request.FullNombre,
+            Email = request.Email,
+            Password = request.Password
+        };
 
-            var usuario = await FirebaseAuth.DefaultInstance.CreateUserAsync(userArgs);
+        var usuario = await FirebaseAuth.DefaultInstance.CreateUserAsync(userArgs);
 
-            //neuva funcionalidad para con la tabla de usuarios
-            context.Usuarios.Add(new Usuario
-            {
-               Email = request.Email,
-               FullName = request.FullNombre,
-               FirebaseId = usuario.Uid 
-            });
+        _context.Usuarios.Add(new Usuario
+        {
+            Email = request.Email,
+            FullName = request.FullNombre,
+            FirebaseId = usuario.Uid
+        });
 
-            await context.SaveChangesAsync();
+        await _context.SaveChangesAsync();
 
-            return usuario.Uid;
-        }
+
+        return usuario.Uid;
     }
 }

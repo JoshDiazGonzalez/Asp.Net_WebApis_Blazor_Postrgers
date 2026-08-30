@@ -1,12 +1,11 @@
-
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Options;
 
-namespace Api.Authentication
+namespace Firebase.Api.Authentication;
+
+public class PermisoAuthorizationPolicyProvider : DefaultAuthorizationPolicyProvider
 {
-    public class PermisoAuthorizationPolicyProvider : DefaultAuthorizationPolicyProvider
-    {
-            public PermisoAuthorizationPolicyProvider(IOptions<AuthorizationOptions> options) : base(options)
+    public PermisoAuthorizationPolicyProvider(IOptions<AuthorizationOptions> options) : base(options)
     {
     }
 
@@ -25,5 +24,5 @@ namespace Api.Authentication
 
 
     }
-    }
+
 }

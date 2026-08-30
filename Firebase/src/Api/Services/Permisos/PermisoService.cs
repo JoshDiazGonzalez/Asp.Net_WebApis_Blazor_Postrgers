@@ -1,12 +1,15 @@
-using Api.Data;
-using Api.Models.Domain;
-using Microsoft.EntityFrameworkCore;
 
-namespace Api.Services.Permisos
+using Firebase.Api.Models.Domain;
+using Microsoft.EntityFrameworkCore;
+using NetFirebase.Api.Data;
+
+namespace Firebase.Api.Services.Permisos;
+
+
+public class PermisoService : IPermisoService
 {
-    public class PermisoService : IPermisoService
-    {
-        private readonly DatabaseContext _context;
+    
+    private readonly DatabaseContext _context;
 
     public PermisoService(DatabaseContext context)
     {
@@ -29,6 +32,5 @@ namespace Api.Services.Permisos
                     .Select(x => x.Nombre)
                     .ToHashSet();
 
-    }
     }
 }

@@ -1,4 +1,4 @@
-namespace Api.Pagination;
+namespace Firebase.Api.Pagination;
 
 public class PagedResults<T>
 {

@@ -1,7 +1,7 @@
 
 using System.Linq.Expressions;
 
-namespace Api.Extensions;
+namespace Firebase.Api.Extensions;
 
 public static class Pagination
 {

@@ -1,4 +1,4 @@
-namespace Api.Models.Domain;
+namespace Firebase.Api.Models.Domain;
 
 public abstract class Enumeration<TEnum> : IEquatable<Enumeration<TEnum>> 
 where TEnum : Enumeration<TEnum>

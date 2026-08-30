@@ -1,4 +1,4 @@
-namespace Api;
+namespace Firebase.Api;
 
 public interface INotificationClient
 {

@@ -1,5 +1,3 @@
-using blazor.Models;
-
 namespace Blazor.Models;
 
 public class Pagination

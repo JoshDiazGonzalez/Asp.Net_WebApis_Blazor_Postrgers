@@ -1,10 +1,11 @@
+namespace Blazor.Auth;
 
-namespace blazor.Auth
+public class RegisterModel
 {
-    public class RegisterModel
-    {
-        public string? FullNombre {get; set;}
-        public string? Email {get;set;}
-        public string? Password {get;set;}
-    }
+    public string? FullNombre { get; set; }
+
+    public string? Email {get;set;}
+
+    public string? Password {get;set;}
+
 }

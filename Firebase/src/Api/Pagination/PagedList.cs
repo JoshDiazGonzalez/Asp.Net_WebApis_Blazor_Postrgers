@@ -1,6 +1,7 @@
-using Api.Extensions;
-using Api.Pagination;
+
 using AutoMapper;
+using Firebase.Api.Extensions;
+using Firebase.Api.Vms;
 using Microsoft.EntityFrameworkCore;
 
 namespace Firebase.Api.Pagination;

@@ -1,7 +1,6 @@
-using Api.Models.Domain;
-using Api.Vms;
 using AutoMapper;
-
+using Firebase.Api.Vms;
+using NetFirebase.Api.Models.Domain;
 
 namespace Firebase.Mappings;
 

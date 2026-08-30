@@ -1,26 +1,31 @@
-using Api.Models.Domain;
+using Firebase.Api.Models.Domain;
 using Microsoft.EntityFrameworkCore;
+using NetFirebase.Api.Models.Domain;
 
-namespace Api.Data
+namespace NetFirebase.Api.Data;
+
+public class DatabaseContext : DbContext
 {
-    public class DatabaseContext : DbContext
-    {
-
+    
     public DatabaseContext()
-    {        
-    }
-        
-    public DatabaseContext(DbContextOptions<DatabaseContext> options) : base(options)
     {
     }
 
-    //este metodo trae todas las herencias de Entity
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    
+    public DatabaseContext(DbContextOptions<DatabaseContext> options):base(options)
     {
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(DatabaseContext).Assembly);
     }
 
-        public DbSet<Producto> Productos { get; set; }
-        public DbSet<Usuario> Usuarios {get;set;}
+   
+     protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+          modelBuilder.ApplyConfigurationsFromAssembly(typeof(DatabaseContext).Assembly);
     }
+
+
+    public DbSet<Producto> Productos {get;set;}
+   
+    public DbSet<Usuario> Usuarios {get;set;}
+
+
 }

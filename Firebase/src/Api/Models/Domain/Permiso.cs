@@ -1,9 +1,8 @@
+namespace Firebase.Api.Models.Domain;
 
-namespace Api.Models.Domain
+public class Permiso
 {
-    public class Permiso
-    {
-        public int Id {get; init;}
-        public string Nombre {get; init;} = string.Empty;
-    }
+    public int Id {get; init;}
+
+    public string Nombre {get; init;} = string.Empty;
 }

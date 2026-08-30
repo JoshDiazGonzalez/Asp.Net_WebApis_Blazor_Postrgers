@@ -1,22 +1,22 @@
-using Api.Models.Domain;
-using Api.Pagination;
-using Api.Vms;
 using Firebase.Api.Pagination;
+using Firebase.Api.Vms;
+using NetFirebase.Api.Models.Domain;
 
-namespace Api.Services.Productos
+
+namespace NetFirebase.Api.Services.Productos;
+
+public interface IProductoService
 {
-    public interface IProductoService
-    {
-        Task<IEnumerable<Producto>> GetAllProductos();
-        Task<Producto> GetProductoById(int id);
-        Task<List<Producto>> GetProductoByNombre(string nombre);
-        Task CreateProducto(Producto producto);
-        Task UpdateProducto(Producto producto);
+    Task<IEnumerable<Producto>> GetAllProductos();
+    Task<Producto> GetProductoById(int id);
+    Task<List<Producto>> GetProductoByNombre(string nombre);
+    Task CreateProducto(Producto producto);
+    Task UpdateProducto(Producto producto);
 
-        Task DeleteProducto(int id);
+    Task DeleteProducto(int id);
 
-        Task<bool> SaveChanges();
+    Task<bool> SaveChanges();
 
-         Task<PagedResults<ProductoVm>> GetPagination(PaginationParams request);       
-    }
+    
+    Task<PagedResults<ProductoVm>> GetPagination(PaginationParams request);
 }

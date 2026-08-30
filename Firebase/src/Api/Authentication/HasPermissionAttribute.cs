@@ -1,12 +1,12 @@
-using Api.Models.Enums;
+using Firebase.Api.Models.Enums;
 using Microsoft.AspNetCore.Authorization;
 
-namespace Api.Authentication
+namespace Firebase.Api.Authentication;
+
+public class HasPermissionAttribute : AuthorizeAttribute
 {
-    public class HasPermissionAttribute : AuthorizeAttribute
-    {
-        public HasPermissionAttribute(PermisoEnum permiso): base(policy: permiso.ToString())
-        {
-        }
-    }
+  public HasPermissionAttribute(PermisoEnum permiso): base(policy: permiso.ToString())
+   {
+   }
+
 }

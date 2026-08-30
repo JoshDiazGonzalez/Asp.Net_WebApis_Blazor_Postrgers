@@ -1,8 +1,6 @@
+namespace Firebase.Api.Services.Permisos;
 
-namespace Api.Services.Permisos
+public interface IPermisoService
 {
-    public interface IPermisoService
-    {
-        Task<HashSet<string>> GetPermisosAsync(string userId);
-    }
+    Task<HashSet<string>> GetPermisosAsync(string userId);
 }

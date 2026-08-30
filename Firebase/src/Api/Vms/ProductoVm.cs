@@ -1,4 +1,4 @@
-namespace Api.Vms;
+namespace Firebase.Api.Vms;
 
 public class ProductoVm
 {

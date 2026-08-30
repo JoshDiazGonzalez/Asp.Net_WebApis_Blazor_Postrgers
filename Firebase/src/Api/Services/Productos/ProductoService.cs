@@ -1,29 +1,29 @@
-using Api.Data;
-using Api.Models.Domain;
-using Api.Pagination;
-using Api.Vms;
 using Firebase.Api.Pagination;
+using Firebase.Api.Vms;
 using Microsoft.EntityFrameworkCore;
+using NetFirebase.Api.Data;
+using NetFirebase.Api.Models.Domain;
 
-namespace Api.Services.Productos;
+
+namespace NetFirebase.Api.Services.Productos;
 
 
 public class ProductoService : IProductoService
 {
-    private readonly DatabaseContext context;
-     private readonly IPagedList paginacion;
+    private readonly DatabaseContext _context;
+     private readonly IPagedList _paginacion;
 
     public ProductoService(DatabaseContext context, IPagedList paginacion)
     {
-        this.context = context;
-        this.paginacion = paginacion;
+        _context = context;
+        _paginacion = paginacion;
     }
 
     public async Task CreateProducto(Producto producto)
     {
        
     try {
-        await  context.Database.ExecuteSqlAsync(@$"
+        await  _context.Database.ExecuteSqlAsync(@$"
         CALL sp_insert_producto({producto.Precio}, {producto.Nombre}, {producto.Descripcion});
     ");
     }
@@ -38,7 +38,7 @@ public class ProductoService : IProductoService
     {
         
         try{
-            await context.Database.ExecuteSqlAsync(@$"
+            await _context.Database.ExecuteSqlAsync(@$"
                 CALL sp_delete_producto({id})
             ");
         }
@@ -47,11 +47,12 @@ public class ProductoService : IProductoService
             throw new Exception("Error eliminado producto", ex);
         }
         
+        
     }
 
     public async Task<IEnumerable<Producto>> GetAllProductos()
     {
-        return await context.Database.SqlQuery<Producto>(@$"
+        return await _context.Database.SqlQuery<Producto>(@$"
             SELECT * FROM fx_query_producto_all()
         ").ToListAsync();
     }
@@ -61,17 +62,17 @@ public class ProductoService : IProductoService
     //    var query = _context.Database.SqlQuery<ProductoVm>(@$"
     //         SELECT * FROM ""Productos""
     //    ");
-        IQueryable<Producto> query = context.Productos;
+        IQueryable<Producto> query = _context.Productos;
 
         if(!string.IsNullOrEmpty(request.Search))
         {
-            query = context.Productos
+            query = _context.Productos
             .Where(x => x.Nombre!.Contains(request.Search!) 
             || x.Descripcion!.Contains(request.Search));
         }
 
 
-        return await paginacion
+        return await _paginacion
         .CreatePagedEntryAndGenericResults<Producto, ProductoVm>(
             query,
             request.PageNumber,
@@ -84,7 +85,7 @@ public class ProductoService : IProductoService
 
     public async Task<Producto> GetProductoById(int id)
     {
-        var resultado = await context.Database.SqlQuery<Producto>(@$"
+        var resultado = await _context.Database.SqlQuery<Producto>(@$"
                 SELECT * FROM fx_query_producto_by_id({id})
         ").ToListAsync();
 
@@ -93,9 +94,12 @@ public class ProductoService : IProductoService
         return producto;
     }
 
+   
+
+
     public async Task<List<Producto>> GetProductoByNombre(string nombre)
     {
-        return await context.Database.SqlQuery<Producto>(@$"
+        return await _context.Database.SqlQuery<Producto>(@$"
             SELECT * FROM fx_query_producto_by_nombre({nombre})
         ").ToListAsync();
     }
@@ -108,7 +112,7 @@ public class ProductoService : IProductoService
     public async Task UpdateProducto(Producto producto)
     {
         try{
-            await context.Database.ExecuteSqlAsync(@$"
+            await _context.Database.ExecuteSqlAsync(@$"
             CALL sp_update_producto({producto.Id}, {producto.Precio}, {producto.Nombre}, {producto.Descripcion});
             "); 
         }
